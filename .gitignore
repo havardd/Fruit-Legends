@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+
+# Private hosting configuration and local secrets
+.openai/
+.env
+.env.*
