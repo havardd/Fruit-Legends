@@ -18,3 +18,8 @@ Brage – kreativ leder. Originalt, norsk, nettbasert åpen-verden-eventyr for b
 
 ## Akseptanse M2.7
 Åpne Safari på begge enheter, snu liggende, start spillet. Test styrespak og kameradrag samtidig, gå/løp/hopp, samle Gummi ved start og Sky øst for stien, bytt kraft, bruk slag og fly, fly til Fruktøya og Skatteøya, finn skatt og Ild, bygg et hus fra menyen på hovedøya. Sjekk alle øyene på kartet, snakk med landsbyboer, test steinvokter, last inn siden på nytt og se at frukter og hus består. Rapportér skjermmodell, iOS-versjon, eventuelle feil og Brages egen vurdering.
+
+## v0.2.0 – Bygg ditt rike (testkandidat)
+Originalt sandbox-inspirert kongerike: åtte byggedeler, høstbare ved- og steinnoder som vokser tilbake, plasseringsforhåndsvisning med rutenett-snap og rotasjon, materialkostnader og kollisjon for spillerbygde murer og hus. Frivillig flaggforsvar med to bølger, vakttårn og belønninger; ingen flerspiller eller tap av bygninger. Tidligere lagring migreres med nye standardverdier. Øyene og eksisterende frukter beholdes. Inspirasjonen er den generelle samle–bygge–forsvare-løkken, ikke en kopi av en eksisterende verden, figur eller grafikk. Fysisk mobiltest er fortsatt åpen.
+
+Akseptanse: samle ved/stein med to trykk; bygg mur, roter og plasser; sjekk avvisning ved manglende ressurser og på opptatt rute; gå rundt muren og gjennom porten; bygg vakttårn; start forsvarsutfordring fra byggemenyen, bruk Gummikraft/Ild, sjekk belønning ved seier; last siden på nytt og sjekk at bygg og ressurser er lagret. Ingen automatisk sammenslåing til main før godkjenning.

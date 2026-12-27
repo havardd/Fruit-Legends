@@ -1,0 +1,8 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import * as T from 'three';
+import {pieces,snap,candidate,invalid,createPiece,createNode,createGuard,blockedByPiece,nodes} from '../src/kingdom.ts';
+test('all 8 building pieces have usable mesh models and nonnegative costs',()=>{const scene=new T.Scene();assert.equal(pieces.length,8);for(let i=0;i<pieces.length;i++){const p=pieces[i];assert.ok(p.wood>=0&&p.stone>=0);const g=createPiece(scene,{x:4,z:4,type:i,rotation:Math.PI/2});let count=0;g.traverse(o=>{if(o instanceof T.Mesh){count++;assert.ok(o.geometry.attributes.position.count>0)}});assert.ok(count>0)}});
+test('grid candidate snaps correctly and validates cost, boundaries and collisions',()=>{assert.equal(snap(5),4);assert.deepEqual(candidate(0,0,Math.PI/2,3,0),{x:8,z:0,type:3,rotation:0});const p={x:8,z:0,type:3,rotation:0};assert.equal(invalid(p,[],10,10),null);assert.ok(invalid(p,[],10,0));assert.ok(invalid(p,[p],10,10));assert.ok(invalid({...p,x:40},[],10,10));assert.ok(invalid({...p,type:99},[],10,10));});
+test('rotated walls block passage, gates remain passable',()=>{const wall={x:0,z:0,type:3,rotation:0};assert.equal(blockedByPiece(1.7,.1,wall),true);assert.equal(blockedByPiece(.1,1.7,wall),false);assert.equal(blockedByPiece(.1,1.7,{...wall,rotation:Math.PI/2}),true);assert.equal(blockedByPiece(0,0,{...wall,type:4}),false)});
+test('resource nodes and original guards generate mesh objects',()=>{const s=new T.Scene();assert.ok(nodes.some(n=>n[2]==='wood'));assert.ok(nodes.some(n=>n[2]==='stone'));for(const [x,z,k] of nodes)assert.ok(createNode(s,x,z,k).children.length>0);assert.ok(createGuard(s).children.length>0)});
